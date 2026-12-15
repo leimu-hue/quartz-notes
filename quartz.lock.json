@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "lightbox": {
+      "source": "./quartz-plugins/lightbox",
+      "resolved": "./quartz-plugins/lightbox",
+      "commit": "local",
+      "installedAt": "2026-12-15T03:54:32.846Z"
+    },
+    "quartz-plantuml": {
+      "source": "github:quartz-plugins/quartz-plantuml",
+      "resolved": "https://github.com/quartz-plugins/quartz-plantuml.git",
+      "commit": "b21f818aa831fd134f296bd3fd063a61a66c245d",
+      "installedAt": "2026-12-15T03:54:34.697Z"
+    }
+  }
+}

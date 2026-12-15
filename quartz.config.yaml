@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+extends: default
+configuration:
+  pageTitle: Leimu 的笔记
+  baseUrl: leimu-hue.github.io/quartz-notes
+  locale: zh-CN
+  analytics: null
+plugins:
+  # 官方 footer 的版权行无法单独关闭，整体禁用
+  - source: "@quartz-community/footer"
+    enabled: false
+
+  # 页边活页夹：把访问过的页面变成标签
+  - source: "@quartz-community/stacked-pages"
+    enabled: true
+
+  # 套用 Obsidian 社区主题
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: Minimal
+      mode: both
+
+  # PlantUML 代码块 -> 服务端渲染为图片
+  - source: github:quartz-plugins/quartz-plantuml
+    enabled: true
+    options:
+      server: https://www.plantuml.com/plantuml
+      format: svg
+    order: 36
+
+  # 图片灯箱（本地插件，自托管 Viewer.js）
+  - source: ./quartz-plugins/lightbox
+    enabled: true
+    options:
+      selector: article img
+    order: 90

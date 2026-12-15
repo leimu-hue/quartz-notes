@@ -1,0 +1,30 @@
+{
+  "name": "quartz-lightbox",
+  "version": "1.0.0",
+  "description": "Click-to-zoom image lightbox for Quartz, self-hosted Viewer.js",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "quartz-lightbox",
+    "displayName": "Lightbox",
+    "category": "transformer",
+    "quartzVersion": ">=5.0.0",
+    "defaultOrder": 90,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "selector": "article img"
+    }
+  }
+}
