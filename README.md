@@ -1,17 +1,21 @@
-# Quartz v5
+# Leimu 的笔记
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+个人笔记站，在线访问：
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+### 👉 [https://leimu-hue.github.io/quartz-notes/](https://leimu-hue.github.io/quartz-notes/)
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+记录学习、工作和生活中值得记下来的东西。站点基于 [Quartz v5](https://quartz.jzhao.xyz/) 构建，托管在 GitHub Pages。
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+## 本地预览
 
-## Sponsors
+```powershell
+npm ci
+npx quartz build --serve
+```
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+## 目录说明
+
+- `content/`：站点内容
+- `quartz.config.yaml`：站点配置
+- `quartz/`：Quartz 源码、主题样式与静态资源
+- `quartz-plugins/`：本地插件
