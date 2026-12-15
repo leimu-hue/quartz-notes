@@ -4,6 +4,21 @@ on:
   push:
     branches:
       - v5
+    paths-ignore:
+      # 文档与仓库元信息，不影响站点构建
+      - 'docs/**'
+      - 'scripts/**'
+      - '.changeset/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'CODE_OF_CONDUCT.md'
+      - 'LICENSE.txt'
+      - '.prettierrc'
+      - '.prettierignore'
+      - '.github/FUNDING.yml'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
+      - '.github/dependabot.yml'
   workflow_dispatch:
 
 permissions:
