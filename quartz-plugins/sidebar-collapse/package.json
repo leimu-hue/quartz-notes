@@ -1,0 +1,25 @@
+{
+  "name": "quartz-sidebar-collapse",
+  "version": "1.0.0",
+  "description": "Collapsible left sidebar toggle for Quartz.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "quartz-sidebar-collapse",
+    "displayName": "Sidebar Collapse",
+    "category": "transformer",
+    "quartzVersion": ">=5.0.0",
+    "defaultOrder": 91,
+    "defaultEnabled": true,
+    "defaultOptions": {}
+  }
+}

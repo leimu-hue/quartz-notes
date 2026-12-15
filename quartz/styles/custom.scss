@@ -1,3 +1,236 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// 日期与阅读时长：靠右显示并缩小字号，弱化为辅助信息
+.page .page-header .content-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.25rem 0 0;
+  color: var(--gray);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.page .page-header .content-meta[show-comma="true"] > *:not(:last-child) {
+  margin-right: 0.3rem;
+}
+
+// 笔记页标签：紧凑胶囊，靠右与日期信息对齐
+.page .page-header .tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page a.internal.tag-link,
+.page span.tag-link {
+  display: inline-block;
+  margin: 0;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.page a.internal.tag-link:hover {
+  background: var(--secondary);
+  color: var(--light);
+}
+
+// 文件夹页列表：标题 + 右侧小日期 + 下方标签，去掉三列挤压和圆点
+.page .page-listing {
+  margin-top: 1.5rem;
+}
+
+.page .page-listing > p {
+  margin: 0 0 0.75rem;
+  color: var(--gray);
+  font-size: 0.78rem;
+}
+
+.page .page-listing .section-ul {
+  margin-top: 0;
+  padding-left: 0;
+  list-style: none;
+  border-top: 1px solid var(--lightgray);
+}
+
+.page .page-listing li.section-li {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+.page .page-listing li.section-li > .section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.2rem;
+  padding: 0.8rem 0.35rem;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.page .page-listing li.section-li > .section:hover {
+  background: var(--lightgray);
+}
+
+.page .page-listing .section > .desc {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.page .page-listing .section > .desc > h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.page .page-listing .section > .desc > h2 > a {
+  color: var(--dark);
+  background: transparent;
+  text-decoration: none;
+}
+
+.page .page-listing .section > .desc > h2 > a:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.page .page-listing .section > .meta {
+  order: 2;
+  flex: 0 0 auto;
+  margin: 0;
+  opacity: 1;
+  color: var(--gray);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.page .page-listing .section > .tags {
+  order: 3;
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page .page-listing .section > .tags:empty {
+  display: none;
+}
+
+.page .page-listing .section > .tags > li {
+  display: inline-block;
+  margin: 0;
+}
+
+// 正文页页头与正文同宽，避免收起侧栏后标题/日期靠左、正文居中导致错位
+.page > #quartz-body .center > .page-header:has(+ article) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--file-line-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// 收起左侧栏后，正文与页头一起扩展到更宽的阅读宽度
+html.sidebar-left-collapsed .page > #quartz-body .center > .page-header:has(+ article),
+html.sidebar-left-collapsed .page > #quartz-body .center > article .markdown-preview-view {
+  max-width: 900px;
+}
+
+// 404 页面：强制整页宽度并垂直水平居中，隐藏左上角的侧栏按钮
+body[data-slug="404"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+body[data-slug="404"] .page[data-frame="minimal"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body[data-slug="404"] .page[data-frame="minimal"] > #quartz-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-slug="404"] .center.minimal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+}
+
+body[data-slug="404"] .center.minimal > article {
+  max-width: 30rem;
+}
+
+body[data-slug="404"] .center.minimal > article h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(3.5rem, 10vw, 5rem);
+  line-height: 1;
+}
+
+body[data-slug="404"] .center.minimal > article p {
+  margin: 0 0 1.5rem;
+  color: var(--gray);
+  font-size: 1rem;
+}
+
+body[data-slug="404"] .center.minimal > article a {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--light);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+body[data-slug="404"] .center.minimal > article a:hover {
+  opacity: 0.85;
+}
+
+body[data-slug="404"] .sidebar-collapse-toggle {
+  display: none;
+}

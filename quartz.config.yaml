@@ -10,9 +10,16 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: false
 
-  # 页边活页夹：把访问过的页面变成标签
-  - source: "@quartz-community/stacked-pages"
+  # 笔记页只展示标签，不显示完整的 Properties 属性面板
+  - source: "@quartz-community/note-properties"
+    enabled: false
+
+  # 用标签列表统一展示标签（也修复文件夹列表里的标签样式）
+  - source: "@quartz-community/tag-list"
     enabled: true
+    layout:
+      position: beforeBody
+      priority: 30
 
   # 套用 Obsidian 社区主题
   - source: "@quartz-themes/core"
@@ -35,3 +42,8 @@ plugins:
     options:
       selector: article img
     order: 90
+
+  # 左侧栏收起/展开按钮（本地插件）
+  - source: ./quartz-plugins/sidebar-collapse
+    enabled: true
+    order: 91
