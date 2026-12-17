@@ -7,7 +7,7 @@ title: LLM 与 Token
   - Token
 ---
 
-# LLM 与 Token
+# 01 - LLM 与 Token
 
 	Tokenizer 它叫做分词器，将用户输入拆分为大模型能够处理的基本单元。
 

@@ -35,7 +35,7 @@ MCP 主要的参与者有三个：
 
 主要组成可以看下面的 MCP 架构图：
 
-![MCP 架构：Host、Client、Server 与 Stdio / HTTP 两种连接方式](../images/mcp-architecture.png)
+![MCP 架构：Host、Client、Server 与 Stdio / HTTP 两种连接方式](mcp-architecture.png)
 
 ## MCP 的定位
 
@@ -70,7 +70,7 @@ MCP 不负责“要不要调用工具”的决策，它解决的是**接入方�
 
 实际上，当我们下载百度地图的 MCP 时，就是在本地运行了一个服务，后续 TRAE 会通过一定的协议来查询 / 请求相关数据。整体流程如下：
 
-![TRAE 通过 MCP 协议访问本地百度地图服务](../images/mcp-client-server-flow.svg)
+![TRAE 通过 MCP 协议访问本地百度地图服务](mcp-client-server-flow.svg)
 
 我们来下载百度地图的 MCP 包，看看发生了什么：
 
@@ -80,7 +80,7 @@ pnpm install @baidumap/mcp-server-baidu-map
 
 可以看到如下目录结构：
 
-![百度地图 MCP 包的目录结构](../images/mcp-server-package-structure.png)
+![百度地图 MCP 包的目录结构](mcp-server-package-structure.png)
 
 最主要的就是三个方法：
 
