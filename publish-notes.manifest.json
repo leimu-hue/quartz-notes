@@ -1,6 +1,13 @@
 {
   "version": 1,
   "files": [
+    "AI/01 - 工具调用.md",
+    "AI/02 - MCP.md",
+    "AI/03 - 技能.md",
+    "AI/基本概念/01 - LLM 与 Token.md",
+    "AI/基本概念/02 - Token 缓存.md",
+    "AI/基本概念/03 - 上下文.md",
+    "AI/基本概念/04 - Prompt.md",
     "Java/版本特性/Java 10 Features.md",
     "Java/版本特性/Java 11 Features.md",
     "Java/版本特性/Java 12 Features.md",
@@ -22,6 +29,17 @@
     "Java/版本特性/Java 28 Features.md",
     "Java/版本特性/Java 8 Features.md",
     "Java/版本特性/Java 9 Features.md",
-    "Java/版本特性/README.md"
+    "Java/版本特性/README.md",
+    "images/bash-command-explained.png",
+    "images/function-calling-api-based.svg",
+    "images/function-calling-prompt-based.svg",
+    "images/mcp-architecture.png",
+    "images/mcp-client-server-flow.svg",
+    "images/mcp-server-package-structure.png",
+    "images/skill-metadata-layer.png",
+    "images/skill-simple-structure.png",
+    "images/token价格.png",
+    "images/traditional-llm-backend-flow.svg",
+    "images/ui-ux-pro-max-skill-2.png"
   ]
 }
