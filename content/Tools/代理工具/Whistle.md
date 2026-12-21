@@ -6,7 +6,6 @@ title: Whistle
   - 代理
   - 前后端联调
 ---
-![[ZeroOmega.png]]
 # Whistle
 
 > 核心功能就是进行请求代理。我主要用它来进行前后端联调。

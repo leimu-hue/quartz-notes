@@ -8,6 +8,19 @@ title: 01 - Agent 的基本概念
 
 # 01 - Agent 的基本概念
 
-> 一句话说明这篇笔记的主题和用途。
+我们平时使用的 Claude Code、WorkBuddy 这些都是一个 Agent，它实际上就是以 LLM 为核心，辅以一系列工具来帮助我们来完成相关工作。
 
-## 背景
+## Agent 的定义
+
+> Agent、Workflow 的区别是什么呢？
+
+
+
+
+## Agent 的核心组件
+
+
+## Agent 相关范式
+
+### ReAct
+
