@@ -234,3 +234,11 @@ body[data-slug="404"] .center.minimal > article a:hover {
 body[data-slug="404"] .sidebar-collapse-toggle {
   display: none;
 }
+
+// 行号防折行：base.scss 默认把行号宽度固定为 1rem，只有代码块带 showLineNumbers
+// 标记时插件才会写入 data-line-numbers-max-digits 来加宽；普通代码块到第 10 行后，
+// 两位数行号会在 1rem 的 inline-block 里折成两行。这里统一留出两位以上宽度并禁止折行。
+pre > code > [data-line]::before {
+  width: 2rem;
+  white-space: nowrap;
+}
