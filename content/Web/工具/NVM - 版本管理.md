@@ -8,7 +8,6 @@ title: NVM - 版本管理
   - 版本管理
 下载地址: https://github.com/nvm-sh/nvm#install--update-script
 ---
-
 # NVM - 版本管理
 
 > 介绍 NVM 的用途以及如何使用。
@@ -20,7 +19,6 @@ title: NVM - 版本管理
 此时我们可以选择手动下载所有版本的 Node，然后在开发项目时通过设置环境变量的方式来切换 Node 版本。但这太过于繁琐了，毕竟要记住 Node 所在的位置并且还要修改环境变量。
 
 而这就是`nvm`的作用，只需要通过一行命令就可以帮你切换运行的 Node 版本或者下载不同版本的 Node。
-
 
 ## 基本原理
 > 以 Windows 环境举例
