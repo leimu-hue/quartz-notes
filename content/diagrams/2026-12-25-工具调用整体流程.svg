@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 976" width="960" height="976" role="img" aria-labelledby="tool-call-flow-title tool-call-flow-desc">
+      <title id="tool-call-flow-title">Spring AI 工具调用整体流程</title>
+      <desc id="tool-call-flow-desc">流程图展示 Spring AI 工具调用的循环：调用大模型后判断是否存在工具调用，需要审批且尚无决策时暂停并等待人工决策，执行允许的调用并把结果合并写回会话历史，再根据 returnDirect 决定直接返回工具结果还是进入下一轮。</desc>
+      <defs>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+                <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Arrows (drawn first, behind nodes) -->
+      <!-- Start → Call model -->
+      <line x1="320" y1="96" x2="320" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Call model → Diamond 1 -->
+      <line x1="320" y1="200" x2="320" y2="232" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 1 "NO" → End 1 -->
+      <line x1="432" y1="280" x2="624" y2="280" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 1 "YES" → Diamond 2 -->
+      <line x1="320" y1="328" x2="320" y2="392" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 2 "YES" → Approval (accent) -->
+      <line x1="448" y1="448" x2="624" y2="448" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Approval → Execute (resume with decisions) -->
+      <path d="M 760 496 L 760 604 Q 760 612 752 612 L 472 612" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 2 "NO" → Execute -->
+      <line x1="320" y1="504" x2="320" y2="560" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Execute → Diamond 3 -->
+      <line x1="320" y1="664" x2="320" y2="704" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 3 "YES" → End 2 -->
+      <line x1="432" y1="752" x2="624" y2="752" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Diamond 3 "NO" → loop back to Call model -->
+      <path d="M 320 800 L 320 848 Q 320 856 312 856 L 120 856 Q 112 856 112 848 L 112 176 Q 112 168 120 168 L 200 168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels (opaque paper masks, 6-10px gap above connector) -->
+      <rect x="512" y="260" width="32" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="528" y="269" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">否</text>
+
+      <rect x="328" y="356" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="340" y="365" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">是</text>
+
+      <rect x="520" y="428" width="32" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="536" y="437" fill="#eb6c36" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">是</text>
+
+      <rect x="328" y="524" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="340" y="533" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">否</text>
+
+      <rect x="590" y="592" width="72" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="626" y="601" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">带决策恢复</text>
+
+      <rect x="512" y="732" width="32" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="528" y="741" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">是</text>
+
+      <rect x="180" y="836" width="72" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="216" y="845" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">否 · 进入下一轮</text>
+
+      <!-- Start oval -->
+      <rect x="200" y="40" width="240" height="56" rx="28" fill="#f5f5f5"/>
+      <rect x="200" y="40" width="240" height="56" rx="28" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="320" y="64" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">用户提问</text>
+      <text x="320" y="80" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">Prompt + toolCallbacks</text>
+
+      <!-- Step: call model -->
+      <rect x="200" y="136" width="240" height="64" rx="6" fill="#f5f5f5"/>
+      <rect x="200" y="136" width="240" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="320" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">调用大模型</text>
+      <text x="320" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">chatModel.call(prompt)</text>
+
+      <!-- Diamond 1: has tool calls? -->
+      <polygon points="320,232 432,280 320,328 208,280" fill="#f5f5f5"/>
+      <polygon points="320,232 432,280 320,328 208,280" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="320" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">存在工具调用？</text>
+      <text x="320" y="292" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">hasToolCalls()</text>
+
+      <!-- End oval 1: plain reply -->
+      <rect x="624" y="252" width="272" height="56" rx="28" fill="#f5f5f5"/>
+      <rect x="624" y="252" width="272" height="56" rx="28" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="760" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">结束 · 模型回复</text>
+      <text x="760" y="292" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">无需调用工具</text>
+
+      <!-- Diamond 2: approval needed? -->
+      <polygon points="320,392 448,448 320,504 192,448" fill="#f5f5f5"/>
+      <polygon points="320,392 448,448 320,504 192,448" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="320" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">需要审批且尚无决策？</text>
+      <text x="320" y="460" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">requiresConfirmation</text>
+
+      <!-- Focal box: pause for human decision -->
+      <rect x="624" y="400" width="272" height="96" rx="6" fill="#f5f5f5"/>
+      <rect x="624" y="400" width="272" height="96" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="760" y="432" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">暂停 · 等待人工决策</text>
+      <text x="760" y="452" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">抛 ConfirmationRequiredException</text>
+      <text x="760" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">收集 ToolCallDecisions 后恢复执行</text>
+
+      <!-- Step: execute tool calls -->
+      <rect x="168" y="560" width="304" height="104" rx="6" fill="#f5f5f5"/>
+      <rect x="168" y="560" width="304" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="320" y="600" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">执行工具调用</text>
+      <text x="320" y="620" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">allow → 执行 · deny → 拒绝消息</text>
+      <text x="320" y="636" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">结果合并为一条 ToolResponseMessage</text>
+
+      <!-- Diamond 3: returnDirect? -->
+      <polygon points="320,704 432,752 320,800 208,752" fill="#f5f5f5"/>
+      <polygon points="320,704 432,752 320,800 208,752" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="320" y="748" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">直接返回结果？</text>
+      <text x="320" y="764" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">returnDirect</text>
+
+      <!-- End oval 2: return tool result directly -->
+      <rect x="624" y="724" width="272" height="56" rx="28" fill="#f5f5f5"/>
+      <rect x="624" y="724" width="272" height="56" rx="28" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="760" y="748" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">结束 · 返回工具结果</text>
+      <text x="760" y="764" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">returnDirect = true</text>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="888" x2="920" y2="888" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="904" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" letter-spacing="0.14em">LEGEND · 形状区分类型</text>
+
+      <rect x="40" y="920" width="28" height="16" rx="8" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="76" y="932" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">起止</text>
+
+      <rect x="180" y="920" width="28" height="16" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="216" y="932" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">处理步骤</text>
+
+      <polygon points="336,920 352,928 336,936 320,928" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="360" y="932" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">判断</text>
+
+      <rect x="452" y="920" width="28" height="16" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="488" y="932" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">审批焦点</text>
+
+      <line x1="624" y1="928" x2="656" y2="928" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="664" y="932" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">流转方向</text>
+    </svg>
