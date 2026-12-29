@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 736" width="960" height="736" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="structured-output-flow-title structured-output-flow-desc">
+      <title id="structured-output-flow-title">结构化输出流程</title>
+      <desc id="structured-output-flow-desc">流程图展示结构化输出的完整链路：把生成的 JSON Schema 追加到提示词，大模型生成文本并解析为 Java 对象；Schema 校验通过则返回对象，失败则携带错误重试，默认最多重试三次，重试耗尽后抛出异常。</desc>
+      <defs>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Connectors (drawn first, behind nodes) -->
+      <!-- Start -> append schema -->
+      <line x1="400" y1="88" x2="400" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Append schema -> LLM -->
+      <line x1="400" y1="176" x2="400" y2="208" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- LLM -> parse -->
+      <line x1="400" y1="264" x2="400" y2="296" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Parse -> validate -->
+      <line x1="400" y1="352" x2="400" y2="384" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Validate YES -> return (accent happy path) -->
+      <line x1="520" y1="432" x2="640" y2="432" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- Validate NO -> retry decision -->
+      <line x1="400" y1="480" x2="400" y2="516" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Retries left? YES -> retry step -->
+      <line x1="280" y1="564" x2="240" y2="564" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Retry step -> LLM (loop, rounded elbow r=8) -->
+      <path d="M 160 536 L 160 244 Q 160 236 168 236 L 280 236" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Retries left? NO -> throw -->
+      <line x1="520" y1="564" x2="640" y2="564" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels (opaque masks, 8px gap above / beside the stroke) -->
+      <rect x="568" y="412" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="580" y="421" fill="#eb6c36" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">是</text>
+
+      <rect x="408" y="488" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="420" y="497" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">否</text>
+
+      <rect x="248" y="544" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="260" y="553" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">是</text>
+
+      <rect x="168" y="372" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="192" y="381" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">重新请求</text>
+
+      <rect x="568" y="544" width="24" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="580" y="553" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">否</text>
+
+      <!-- Nodes -->
+      <!-- Start (oval) -->
+      <rect x="320" y="40" width="160" height="48" rx="24" fill="#f5f5f5"/>
+      <rect x="320" y="40" width="160" height="48" rx="24" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="400" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">发起结构化输出请求</text>
+
+      <!-- Step: append schema -->
+      <rect x="280" y="120" width="240" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="120" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="400" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">追加格式说明到提示词</text>
+      <text x="400" y="160" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">JSON Schema · format instructions</text>
+
+      <!-- Step: LLM -->
+      <rect x="280" y="208" width="240" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="208" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="400" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">大模型生成文本</text>
+      <text x="400" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">LLM completion</text>
+
+      <!-- Step: parse -->
+      <rect x="280" y="296" width="240" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="296" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="400" y="320" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">解析为 Java 对象</text>
+      <text x="400" y="336" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">ObjectMapper / converter</text>
+
+      <!-- Decision: schema valid? -->
+      <polygon points="400,384 520,432 400,480 280,432" fill="#f5f5f5"/>
+      <polygon points="400,384 520,432 400,480 280,432" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="400" y="430" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">Schema 校验通过？</text>
+      <text x="400" y="446" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">开启 validateSchema</text>
+
+      <!-- End: return object (focal) -->
+      <rect x="640" y="408" width="180" height="48" rx="24" fill="#f5f5f5"/>
+      <rect x="640" y="408" width="180" height="48" rx="24" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="730" y="436" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">返回 Java 对象</text>
+
+      <!-- Decision: retries left? -->
+      <polygon points="400,516 520,564 400,612 280,564" fill="#f5f5f5"/>
+      <polygon points="400,516 520,564 400,612 280,564" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="400" y="562" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">还有重试次数？</text>
+      <text x="400" y="578" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">默认最多 3 次</text>
+
+      <!-- Step: retry with error (left) -->
+      <rect x="80" y="536" width="160" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="80" y="536" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="160" y="568" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">携带校验错误重试</text>
+
+      <!-- End: throw (right) -->
+      <rect x="640" y="540" width="180" height="48" rx="24" fill="#f5f5f5"/>
+      <rect x="640" y="540" width="180" height="48" rx="24" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="730" y="568" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">抛出异常</text>
+
+      <!-- Legend strip (horizontal, outside the flow area) -->
+      <line x1="40" y1="656" x2="920" y2="656" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="676" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" letter-spacing="0.14em">LEGEND · 图例</text>
+
+      <rect x="40" y="692" width="28" height="16" rx="8" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="76" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">开始 / 结束</text>
+
+      <rect x="176" y="692" width="28" height="16" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="212" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">处理步骤</text>
+
+      <polygon points="316,692 332,700 316,708 300,700" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="340" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">条件判断</text>
+
+      <rect x="428" y="692" width="28" height="16" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="464" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">正常返回</text>
+
+      <line x1="548" y1="700" x2="580" y2="700" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="588" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">主路径</text>
+
+      <line x1="660" y1="700" x2="692" y2="700" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="700" y="704" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">分支 / 重试</text>
+    </svg>

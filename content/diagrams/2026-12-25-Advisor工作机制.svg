@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 856" width="960" height="856" role="img" aria-labelledby="advisor-flow-title advisor-flow-desc">
+      <title id="advisor-flow-title">Advisor 工作机制</title>
+      <desc id="advisor-flow-desc">架构图展示 ChatClient 一次调用如何按 order 顺序穿过 Advisor 链：请求沿链向下传递并在每层被改写，链尾的 ChatModelCallAdvisor 调用 ChatModel，响应沿链向上返回；ToolCallingAdvisor 之后的每一层在每轮工具调用中重跑。</desc>
+      <defs>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+                <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- Connectors (drawn first, behind nodes) -->
+      <!-- Chain calls: each advisor calls the next via chain.nextCall / nextStream -->
+      <line x1="480" y1="96" x2="480" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="192" x2="480" y2="224" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="280" x2="480" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="368" x2="480" y2="400" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="456" x2="480" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="544" x2="480" y2="576" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="480" y1="632" x2="480" y2="672" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Flow direction rails -->
+      <line x1="96" y1="136" x2="96" y2="728" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="864" y1="728" x2="864" y2="136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Recursive scope bracket: everything after ToolCallingAdvisor re-runs per tool round -->
+      <path d="M 692 312 L 704 312 L 704 728 L 692 728" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+
+      <!-- Annotation leader -->
+      <path d="M 696 76 Q 682 112 680 160" fill="none" stroke="rgba(45,49,66,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Nodes -->
+      <!-- ChatClient (input) -->
+      <rect x="360" y="40" width="240" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="360" y="40" width="240" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="480" y="64" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">ChatClient 调用</text>
+      <text x="480" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">prompt().call() / stream()</text>
+
+      <!-- A1: SessionTurnAdvisor -->
+      <rect x="280" y="136" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="136" width="400" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="160" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">SessionTurnAdvisor</text>
+      <text x="480" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">HP + 200 · 循环之前，每次调用只运行一次</text>
+
+      <!-- A2: ToolCallingAdvisor (focal, recursive) -->
+      <rect x="280" y="224" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="224" width="400" height="56" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="480" y="248" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">ToolCallingAdvisor</text>
+      <text x="480" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">HP + 300 · 递归：每轮工具调用重跑链的其余部分</text>
+
+      <!-- A3: SessionMemoryAdvisor -->
+      <rect x="280" y="312" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="312" width="400" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="336" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">SessionMemoryAdvisor</text>
+      <text x="480" y="356" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">HP + 1000 · 循环内部，每轮补充会话历史</text>
+
+      <!-- A4: order 0 advisors -->
+      <rect x="280" y="400" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="400" width="400" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">QuestionAnswerAdvisor / 自定义 Advisor</text>
+      <text x="480" y="444" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">order 0 · 循环内部：检索增强 / 护栏 / 自定义</text>
+
+      <!-- A5: StructuredOutputValidationAdvisor -->
+      <rect x="280" y="488" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="488" width="400" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="512" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">StructuredOutputValidationAdvisor</text>
+      <text x="480" y="532" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">LP - 2000 · 校验 .entity(...) 输出，不匹配可重试</text>
+
+      <!-- A6: ChatModelCallAdvisor -->
+      <rect x="280" y="576" width="400" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="280" y="576" width="400" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="480" y="600" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">ChatModelCallAdvisor / StreamAdvisor</text>
+      <text x="480" y="620" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">LP · 最后一个：添加格式指令并调用模型</text>
+
+      <!-- ChatModel (external) -->
+      <rect x="360" y="672" width="240" height="56" rx="6" fill="#f5f5f5"/>
+      <rect x="360" y="672" width="240" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="480" y="696" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="middle">ChatModel</text>
+      <text x="480" y="716" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="middle">大模型</text>
+
+      <!-- Rail labels -->
+      <text x="104" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" letter-spacing="0.06em">ChatClientRequest</text>
+      <text x="104" y="408" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">沿链向下，逐层改写请求</text>
+
+      <text x="856" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">ChatClientResponse</text>
+      <text x="856" y="408" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" text-anchor="end">沿链向上，逐层改写响应</text>
+
+      <!-- Recursive scope label -->
+      <text x="716" y="516" fill="#eb6c36" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">每轮工具调用</text>
+      <text x="716" y="532" fill="#eb6c36" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">重跑链的其余部分</text>
+
+      <!-- Editorial annotation -->
+      <text x="920" y="64" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Songti SC', 'SimSun', serif" text-anchor="end">each advisor wraps the rest of the chain</text>
+      <circle cx="680" cy="164" r="2" fill="#2d3142"/>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="768" x2="920" y2="768" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="784" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', 'Noto Sans Mono CJK SC', ui-monospace, monospace" letter-spacing="0.14em">LEGEND · 图例</text>
+
+      <line x1="40" y1="808" x2="72" y2="808" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="80" y="812" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">nextCall / nextStream 调用下一层</text>
+
+      <rect x="320" y="800" width="28" height="16" rx="4" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="356" y="812" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">递归顾问器（焦点）</text>
+
+      <path d="M 500 800 L 508 800 L 508 816 L 500 816" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+      <text x="520" y="812" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">工具循环重跑范围</text>
+
+      <line x1="650" y1="808" x2="682" y2="808" stroke="rgba(45,49,66,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="690" y="812" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">说明标注</text>
+    </svg>
